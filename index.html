@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AluDev Studios | Games & Web Applications</title>
-  <meta name="description" content="AluDev Studios is an independent software studio building engaging games and modern web applications." />
+  <meta name="description" content="AluDev Studios is an independent software development studio building games and web applications." />
   
   <!-- Inter Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,16 +13,20 @@
 
   <style>
     :root {
-      --bg: #090a0f;
-      --card-bg: rgba(255, 255, 255, 0.03);
-      --card-border: rgba(255, 255, 255, 0.08);
-      --accent: #6366f1;
-      --accent-glow: rgba(99, 102, 241, 0.25);
-      --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+      --bg: #070a13;
+      --card-bg: rgba(255, 255, 255, 0.02);
+      --card-border: rgba(255, 255, 255, 0.07);
+      
+      /* Colors extracted from logo */
+      --brand-blue: #1b4079;
+      --brand-orange: #e57932;
+      --brand-blue-glow: rgba(27, 64, 121, 0.35);
+      --brand-orange-glow: rgba(229, 121, 50, 0.15);
+      
       --text: #f8fafc;
       --text-muted: #94a3b8;
-      --max-width: 1120px;
-      --radius: 14px;
+      --max-width: 960px;
+      --radius: 16px;
     }
 
     * {
@@ -41,370 +45,250 @@
       color: var(--text);
       line-height: 1.6;
       overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
-    /* Ambient background glow */
-    .glow-bg {
+    /* Ambient background glow matching the brand colors */
+    .glow-container {
       position: fixed;
-      top: -150px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 700px;
-      height: 400px;
-      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
       z-index: -1;
       pointer-events: none;
+      overflow: hidden;
     }
 
-    /* Navigation */
+    .glow-blue {
+      position: absolute;
+      top: -10%;
+      left: 20%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, var(--brand-blue-glow) 0%, transparent 70%);
+      filter: blur(40px);
+    }
+
+    .glow-orange {
+      position: absolute;
+      bottom: -10%;
+      right: 15%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, var(--brand-orange-glow) 0%, transparent 70%);
+      filter: blur(50px);
+    }
+
+    /* Header */
     header {
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(7, 10, 19, 0.7);
+      border-bottom: 1px solid var(--card-border);
       position: sticky;
       top: 0;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: rgba(9, 10, 15, 0.75);
-      border-bottom: 1px solid var(--card-border);
       z-index: 100;
     }
 
     .nav-container {
       max-width: var(--max-width);
       margin: 0 auto;
-      padding: 1.1rem 1.5rem;
+      padding: 1.25rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    .logo {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .logo-badge {
-      background: var(--accent-gradient);
-      color: white;
-      padding: 0.2rem 0.5rem;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-
-    nav {
+    .logo-link {
       display: flex;
       align-items: center;
-      gap: 2rem;
-    }
-
-    nav a {
-      color: var(--text-muted);
+      gap: 0.75rem;
       text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 500;
-      transition: color 0.2s ease;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
     }
 
-    nav a:hover {
-      color: var(--text);
+    .logo-img {
+      height: 36px;
+      width: auto;
+      border-radius: 4px;
     }
 
     .github-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      padding: 0.45rem 1rem;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--card-border);
       color: var(--text);
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       font-weight: 500;
       text-decoration: none;
       transition: all 0.2s ease;
     }
 
     .github-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--brand-orange);
     }
 
-    /* Container */
-    .container {
+    /* Main Container */
+    main {
+      flex-grow: 1;
+      display: flex;
+      align-items: center;
+      padding: 4rem 1.5rem;
+    }
+
+    .content-box {
       max-width: var(--max-width);
       margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    /* Hero Section */
-    .hero {
-      padding: 6.5rem 0 5rem;
       text-align: center;
+      background: linear-gradient(145deg, rgba(27, 64, 121, 0.05) 0%, rgba(229, 121, 50, 0.02) 100%);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 4rem 2.5rem;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
     }
 
-    .pill-tag {
-      display: inline-block;
-      padding: 0.35rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      background: rgba(99, 102, 241, 0.12);
-      color: #a5b4fc;
-      border: 1px solid rgba(99, 102, 241, 0.25);
+    .logo-hero {
+      max-width: 180px;
+      height: auto;
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
       margin-bottom: 1.5rem;
     }
 
-    .hero h1 {
-      font-size: clamp(2.5rem, 6vw, 4rem);
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.03em;
-      margin-bottom: 1.25rem;
+    .highlight-blue {
+      color: #3b82f6; /* Adjusted for brightness on dark backgrounds */
     }
 
-    .gradient-text {
-      background: var(--accent-gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .highlight-orange {
+      color: var(--brand-orange);
     }
 
-    .hero p {
-      font-size: 1.2rem;
+    p {
+      font-size: 1.15rem;
       color: var(--text-muted);
-      max-width: 620px;
-      margin: 0 auto 2.25rem;
+      max-width: 640px;
+      margin: 0 auto 2.5rem;
+      font-weight: 400;
     }
 
-    .hero-actions {
+    /* Actions & Links */
+    .actions {
       display: flex;
       justify-content: center;
-      gap: 1rem;
+      gap: 1.25rem;
       flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .btn {
+      padding: 0.8rem 1.8rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
     }
 
     .btn-primary {
-      background: var(--accent-gradient);
+      background: var(--brand-orange);
       color: #fff;
-      padding: 0.75rem 1.75rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      box-shadow: 0 4px 18px var(--accent-glow);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 4px 15px rgba(229, 121, 50, 0.3);
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 24px rgba(99, 102, 241, 0.4);
+      background: #f3863a;
+      box-shadow: 0 6px 20px rgba(229, 121, 50, 0.45);
     }
 
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text);
-      padding: 0.75rem 1.75rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
+      background: transparent;
       border: 1px solid var(--card-border);
-      transition: background 0.15s ease;
+      color: var(--text);
     }
 
     .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05);
+      border-color: #3b82f6;
     }
 
-    /* Sections */
-    section {
-      padding: 5rem 0;
-    }
-
-    .section-title {
-      font-size: 1.85rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.5rem;
-    }
-
-    .section-subtitle {
-      color: var(--text-muted);
-      margin-bottom: 2.75rem;
-      font-size: 1.05rem;
-    }
-
-    /* Services Grid */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .service-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius);
-      padding: 2rem;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .service-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(99, 102, 241, 0.35);
-    }
-
-    .service-icon {
-      font-size: 2rem;
-      margin-bottom: 1rem;
-    }
-
-    .service-card h3 {
-      font-size: 1.25rem;
-      font-weight: 600;
-      margin-bottom: 0.6rem;
-    }
-
-    .service-card p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    /* Projects Grid */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .project-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius);
-      padding: 1.75rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: all 0.2s ease;
-    }
-
-    .project-card:hover {
-      border-color: rgba(255, 255, 255, 0.2);
-    }
-
-    .project-badge {
-      font-size: 0.75rem;
-      font-family: 'JetBrains Mono', monospace;
-      padding: 0.2rem 0.5rem;
-      border-radius: 4px;
-      background: rgba(255, 255, 255, 0.08);
-      color: #cbd5e1;
-      display: inline-block;
-      margin-bottom: 0.75rem;
-    }
-
-    .project-card h3 {
-      font-size: 1.3rem;
-      font-weight: 600;
-      margin-bottom: 0.5rem;
-    }
-
-    .project-card p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .project-link {
+    /* Quick Info Badge */
+    .info-badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      color: #818cf8;
-      font-weight: 500;
-      text-decoration: none;
-      font-size: 0.9rem;
-    }
-
-    .project-link:hover {
-      text-decoration: underline;
-    }
-
-    /* Tech Stack */
-    .stack-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    .stack-item {
-      background: rgba(255, 255, 255, 0.04);
+      gap: 0.5rem;
+      padding: 0.4rem 0.8rem;
+      background: rgba(255, 255, 255, 0.02);
       border: 1px solid var(--card-border);
-      padding: 0.55rem 1rem;
-      border-radius: 8px;
-      font-family: 'JetBrains Mono', monospace;
+      border-radius: 99px;
       font-size: 0.85rem;
-      color: #e2e8f0;
-    }
-
-    /* Contact / Callout */
-    .contact-box {
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(168, 85, 247, 0.05));
-      border: 1px solid rgba(99, 102, 241, 0.25);
-      border-radius: var(--radius);
-      padding: 3rem 2rem;
-      text-align: center;
-      margin: 2rem 0;
-    }
-
-    .contact-box h2 {
-      font-size: 2rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .contact-box p {
       color: var(--text-muted);
-      max-width: 520px;
-      margin: 0 auto 1.75rem;
+      font-family: 'JetBrains Mono', monospace;
     }
 
     /* Footer */
     footer {
       border-top: 1px solid var(--card-border);
-      padding: 2.5rem 0;
-      color: #64748b;
-      font-size: 0.9rem;
+      padding: 2rem 0;
+      color: #475569;
+      font-size: 0.85rem;
       text-align: center;
     }
 
-    @media (max-width: 768px) {
-      nav {
-        display: none;
+    @media (max-width: 600px) {
+      .content-box {
+        padding: 3rem 1.5rem;
+      }
+      .actions {
+        flex-direction: column;
+      }
+      .btn {
+        width: 100%;
+        justify-content: center;
       }
     }
   </style>
 </head>
 <body>
 
-  <div class="glow-bg"></div>
+  <!-- Ambient light glows -->
+  <div class="glow-container">
+    <div class="glow-blue"></div>
+    <div class="glow-orange"></div>
+  </div>
 
   <!-- Header -->
   <header>
     <div class="nav-container">
-      <a href="#" class="logo">
-        AluDev <span class="logo-badge">Studios</span>
+      <a href="#" class="logo-link">
+        <!-- Renders the logo if placed in same directory, falls back to text -->
+        <img class="logo-img" src="logo.png" alt="AD" onerror="this.style.display='none'" />
+        <span>AluDev Studios</span>
       </a>
-      <nav>
-        <a href="#services">What We Do</a>
-        <a href="#projects">Work</a>
-        <a href="#stack">Stack</a>
-        <a href="#contact">Contact</a>
-      </nav>
       <a href="https://github.com/aludevstudios" target="_blank" rel="noopener noreferrer" class="github-btn">
-        <svg height="18" width="18" viewBox="0 0 16 16" fill="currentColor">
+        <svg height="16" width="16" viewBox="0 0 16 16" fill="currentColor" style="display: block;">
           <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
         </svg>
         GitHub
@@ -412,112 +296,30 @@
     </div>
   </header>
 
-  <main class="container">
-    <!-- Hero Section -->
-    <section class="hero">
-      <span class="pill-tag">Independent Studio</span>
-      <h1>Crafting <span class="gradient-text">Games</span> &amp; Modern <span class="gradient-text">Web Apps</span></h1>
-      <p>We build interactive games, responsive web platforms, and tailored digital tools built for speed and engagement.</p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn-primary">View Our Projects</a>
-        <a href="#contact" class="btn-secondary">Get In Touch</a>
-      </div>
-    </section>
-
-    <!-- Services Section -->
-    <section id="services">
-      <h2 class="section-title">What We Build</h2>
-      <p class="section-subtitle">Focused execution from prototype to full deployment.</p>
+  <!-- Main Showcase Box -->
+  <main>
+    <div class="content-box">
+      <!-- Centered larger logo -->
+      <img class="logo-hero" src="logo.png" alt="AluDev Studios Logo" onerror="this.style.display='none'" />
       
-      <div class="services-grid">
-        <div class="service-card">
-          <div class="service-icon">🎮</div>
-          <h3>Game Development</h3>
-          <p>Interactive web and browser-based games, simulation mechanics, and lightweight gaming experiences with intuitive controls.</p>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon">⚡</div>
-          <h3>Web Applications</h3>
-          <p>Fast, single-page and progressive web apps with real-time feedback, clean state management, and modern user interfaces.</p>
-        </div>
-
-        <div class="service-card">
-          <div class="service-icon">🛠️</div>
-          <h3>Custom Tools &amp; Utilities</h3>
-          <p>Productivity trackers, sports management engines, and fitness dashboards built to solve specific daily problems.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Featured Projects -->
-    <section id="projects">
-      <h2 class="section-title">Featured Projects</h2>
-      <p class="section-subtitle">Current and recent codebases from our GitHub repository.</p>
-
-      <div class="projects-grid">
-        <div class="project-card">
-          <div>
-            <span class="project-badge">Simulation / Game</span>
-            <h3>Soccer Manager</h3>
-            <p>A strategic sports simulation engine allowing players to manage squad dynamics, team formations, and match outcomes.</p>
-          </div>
-          <a href="https://github.com/aludevstudios/soccermanager" target="_blank" rel="noopener noreferrer" class="project-link">
-            Explore Repository &rarr;
-          </a>
-        </div>
-
-        <div class="project-card">
-          <div>
-            <span class="project-badge">Web Application</span>
-            <h3>Workout Tracker</h3>
-            <p>An interactive fitness web application featuring routine builders, categorized exercise directories, and video demo playback.</p>
-          </div>
-          <a href="https://github.com/aludevstudios/workout" target="_blank" rel="noopener noreferrer" class="project-link">
-            Explore Repository &rarr;
-          </a>
-        </div>
-
-        <div class="project-card">
-          <div>
-            <span class="project-badge">Infrastructure</span>
-            <h3>Studio Platform</h3>
-            <p>Core deployment and web assets powering the AluDev Studios ecosystem and upcoming releases.</p>
-          </div>
-          <a href="https://github.com/aludevstudios" target="_blank" rel="noopener noreferrer" class="project-link">
-            View on GitHub &rarr;
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Tech Stack -->
-    <section id="stack">
-      <h2 class="section-title">Technology Stack</h2>
-      <p class="section-subtitle">The tools and frameworks we leverage across our work.</p>
-
-      <div class="stack-tags">
-        <span class="stack-item">JavaScript (ES6+)</span>
-        <span class="stack-item">TypeScript</span>
-        <span class="stack-item">HTML5 Canvas / WebGL</span>
-        <span class="stack-item">CSS3 / Tailwind</span>
-        <span class="stack-item">React</span>
-        <span class="stack-item">Node.js</span>
-        <span class="stack-item">RESTful APIs</span>
-        <span class="stack-item">Git / GitHub Actions</span>
-      </div>
-    </section>
-
-    <!-- Contact CTA -->
-    <section id="contact">
-      <div class="contact-box">
-        <h2>Let's Build Something Together</h2>
-        <p>Have an idea for a web game, a bespoke web application, or want to collaborate with our studio?</p>
-        <a href="https://github.com/aludevstudios" target="_blank" rel="noopener noreferrer" class="btn-primary">
-          Connect on GitHub
+      <h1>Crafting <span class="highlight-blue">Games</span> &amp; <span class="highlight-orange">Web Apps</span></h1>
+      
+      <p>We are a streamlined software development studio dedicated to engineering high-performance interactive games and modern web architectures.</p>
+      
+      <div class="actions">
+        <a href="mailto:aludevstudios@zohomail.com" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          aludevstudios@zohomail.com
+        </a>
+        <a href="https://github.com/aludevstudios" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          Explore Codebases &rarr;
         </a>
       </div>
-    </section>
+
+      <div class="info-badge">
+        <span>● Active Development Studio</span>
+      </div>
+    </div>
   </main>
 
   <!-- Footer -->
